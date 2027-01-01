@@ -65,6 +65,7 @@ a { color: inherit; text-decoration: none; }
 .fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
 .fieldRow label { margin: 0; }
 .slotNote { color: var(--muted); font-size: 12px; }
+.paymentError { color: #b42318; background: #fff1f0; border: 1px solid #ffd0cc; border-radius: 8px; padding: 10px 12px; font-size: 13px; }
 .pay { width: 100%; margin-top: 8px; }
 .pay:disabled { opacity: .55; cursor: not-allowed; }
 .confirmation { min-height: 360px; display: grid; place-content: center; justify-items: center; text-align: center; }

@@ -19,4 +19,4 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `NEXT_PUBLIC_RAZORPAY_KEY_ID` to `.env.local`.
+Add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to `.env.local`. Never expose the secret key in browser code.

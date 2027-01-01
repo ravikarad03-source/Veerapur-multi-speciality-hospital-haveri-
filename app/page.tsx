@@ -80,6 +80,7 @@ export default function Home() {
   const [phone, setPhone] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const t = copy[locale];
 
   useEffect(() => {
@@ -129,7 +130,7 @@ export default function Home() {
       if (!orderResponse.ok) throw new Error(order.error || "Could not create payment");
 
       const razorpay = new window.Razorpay({
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        key: order.key_id,
         amount: order.amount,
         currency: "INR",
         name: "Dr. Ravi Karad",
@@ -137,18 +138,36 @@ export default function Home() {
         order_id: order.id,
         prefill: { name, contact: phone },
         theme: { color: "#1458a3" },
-        handler: () => {
-          const existing = JSON.parse(localStorage.getItem("veerapur-bookings") || "[]");
-          localStorage.setItem("veerapur-bookings", JSON.stringify([{ ...booking, status: "Confirmed" }, ...existing]));
-          setConfirmed(true);
+        handler: async (payment: Record<string, string>) => {
+          try {
+            const verifyResponse = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                ...payment,
+                booking,
+              }),
+            });
+            const verification = await verifyResponse.json();
+            if (!verifyResponse.ok || !verification.verified) {
+              throw new Error(verification.error || "Payment verification failed");
+            }
+            const existing = JSON.parse(localStorage.getItem("veerapur-bookings") || "[]");
+            localStorage.setItem("veerapur-bookings", JSON.stringify([{ ...booking, status: "Confirmed", paymentId: payment.razorpay_payment_id }, ...existing]));
+            setConfirmed(true);
+          } catch (error) {
+            setPaymentError(error instanceof Error ? error.message : "Payment could not be verified");
+          } finally {
+            setProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setProcessing(false),
         },
       });
       razorpay.open();
-    } catch {
-      const existing = JSON.parse(localStorage.getItem("veerapur-bookings") || "[]");
-      localStorage.setItem("veerapur-bookings", JSON.stringify([{ ...booking, status: "Payment setup required" }, ...existing]));
-      setConfirmed(true);
-    } finally {
+    } catch (error) {
+      setPaymentError(error instanceof Error ? error.message : "Payment could not be started");
       setProcessing(false);
     }
   }
@@ -246,6 +265,7 @@ export default function Home() {
             <label>{t.name}<input value={name} onChange={(event) => setName(event.target.value)} placeholder={locale === "kn" ? "ರೋಗಿಯ ಹೆಸರು" : "Full name"} required /></label>
             <label>{t.phone}<input type="tel" inputMode="numeric" maxLength={10} value={phone} onChange={(event) => event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10)} placeholder="10-digit mobile number" required /></label>
             <p className="slotNote">◷ {t.slot}</p>
+            {paymentError && <p className="paymentError" role="alert">⚠ {paymentError}</p>}
             <button className="primary pay" type="submit" disabled={processing || !date || !time || !name || phone.length !== 10}>
               {processing ? "Please wait…" : `${t.pay} — ₹${selectedService.price}`}
             </button>

@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       currency: "INR",
       receipt: `vk_${Date.now()}`,
     });
-    return NextResponse.json(order);
+    return NextResponse.json({ ...order, key_id: keyId });
   } catch (error) {
     console.error("Razorpay order error:", error);
     return NextResponse.json({ error: "Unable to create payment order" }, { status: 500 });
