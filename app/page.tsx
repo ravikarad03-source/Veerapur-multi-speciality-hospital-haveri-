@@ -132,7 +132,7 @@ export default function Home() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: "INR",
-        name: "Veerapur Multi-Speciality Hospital",
+        name: "Dr. Ravi Karad",
         description: locale === "kn" ? selectedService.kn : selectedService.en,
         order_id: order.id,
         prefill: { name, contact: phone },
@@ -156,9 +156,9 @@ export default function Home() {
   return (
     <main>
       <header className="nav">
-        <a className="brand" href="#" aria-label="Veerapur Hospital home">
-          <span className="brandMark">V</span>
-          <span><strong>Veerapur</strong><small>Multi-Speciality Hospital</small></span>
+        <a className="brand" href="#" aria-label="Dr. Ravi Karad, Haveri">
+          <span className="brandMark">RK</span>
+          <span><strong>Dr. Ravi Karad</strong><small>{locale === "kn" ? "ಸ್ತ್ರೀರೋಗ ತಜ್ಞ ಮತ್ತು ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಕ · ಹಾವೇರಿ" : "Consultant Gynecologist & Laparoscopic Surgeon · Haveri"}</small></span>
         </a>
         <nav><a href="#services">{t.navServices}</a><a href="#about">{t.navAbout}</a></nav>
         <div className="headerActions">
@@ -254,7 +254,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <div><strong>Veerapur Multi-Speciality Hospital</strong><span>{t.address}</span></div>
+        <div><strong>Dr. Ravi Karad — Consultant Gynecologist & Laparoscopic Surgeon</strong><span>{t.address}</span></div>
         <p>{t.emergency}</p>
       </footer>
     </main>

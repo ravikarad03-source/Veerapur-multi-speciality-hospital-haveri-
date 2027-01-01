@@ -45,7 +45,7 @@ export default function AdminPage() {
     return (
       <main className="adminLogin">
         <form onSubmit={login}>
-          <span className="brandMark">V</span>
+          <span className="brandMark">RK</span>
           <h1>Admin access</h1>
           <p>Enter the clinic admin PIN.</p>
           <input type="password" inputMode="numeric" value={pin} onChange={(event) => setPin(event.target.value)} placeholder="Admin PIN" />
@@ -59,7 +59,7 @@ export default function AdminPage() {
   return (
     <main className="adminPage">
       <header>
-        <div className="brand"><span className="brandMark">V</span><span><strong>Veerapur</strong><small>Admin dashboard</small></span></div>
+        <div className="brand"><span className="brandMark">RK</span><span><strong>Dr. Ravi Karad</strong><small>Admin dashboard · Haveri</small></span></div>
         <button onClick={() => setAuthorized(false)}>Sign out</button>
       </header>
       <section>

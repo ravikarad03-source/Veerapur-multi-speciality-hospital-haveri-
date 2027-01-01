@@ -1,4 +1,4 @@
-# Veerapur Multi-Speciality Hospital
+# Dr. Ravi Karad — Consultant Gynecologist & Laparoscopic Surgeon, Haveri
 
 Mobile-first bilingual (English/Kannada) consultation booking website for Dr. Ravi Karad.
 
